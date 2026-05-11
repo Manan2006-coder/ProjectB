@@ -1,0 +1,62 @@
+<mujoco model="jansen_research_final">
+    <option gravity="0 0 -9.81" timestep="0.002" iterations="100" integrator="implicitfast">
+        <flag energy="enable" contact="enable"/>
+    </option>
+
+    <compiler angle="degree" coordinate="local" balanceinertia="true" inertiafromgeom="true"/>
+
+    <asset>
+        <texture name="grid" type="2d" builtin="checker" rgb1=".1 .0 .2" rgb2=".2 .0 .3" width="512" height="512"/>
+        <material name="grid" texture="grid" texrepeat="1 1" texuniform="true"/>
+    </asset>
+
+    <default>
+        <joint damping="0.8" frictionloss="0.1" armature="0.02" limited="true" range="-180 180"/>
+        <geom density="800" friction="1.8 0.1 0.1" solref="0.002 1" solimp="0.95 0.99 0.001" contype="1" conaffinity="0"/>
+    </default>
+
+    <worldbody>
+        <light pos="0 0 3" dir="0 0 -1"/>
+        <geom name="floor" type="plane" size="5 5 .1" material="grid" contype="1" conaffinity="1"/>
+
+        <body name="chassis" pos="0 0 0.8">
+            <geom type="sphere" size="0.04" rgba="1 1 1 1"/>
+            
+            <body name="link_m" pos="0 0 0">
+                <joint name="crank_joint" type="hinge" axis="0 1 0" limited="false"/>
+                <geom name="m_geom" type="capsule" fromto="0 0 0 -0.0969 0 0" size="0.018" rgba="1 0 1 1"/>
+            </body>
+
+            <body name="link_j" pos="-0.0969 0 0"><joint type="hinge" axis="0 1 0"/><geom type="capsule" fromto="0 0 0 -0.2094 0 0.1579" size="0.012" rgba="1 1 0 1"/></body>
+            <body name="link_e" pos="-0.0969 0 0"><joint type="hinge" axis="0 1 0"/><geom type="capsule" fromto="0 0 0 -0.1293 0 -0.2629" size="0.012" rgba="0.2 1 0.1 1"/></body>
+            
+            <body name="link_b" pos="-0.2052 0 -0.0421"><joint type="hinge" axis="0 1 0"/><geom type="capsule" fromto="0 0 0 -0.1011 0 0.2000" size="0.012" rgba="0 1 1 1"/></body>
+            <body name="link_d" pos="-0.2052 0 -0.0421"><joint type="hinge" axis="0 1 0"/><geom type="capsule" fromto="0 0 0 -0.2155 0 0.0212" size="0.012" rgba="0 1 1 1"/></body>
+            <body name="link_f" pos="-0.2052 0 -0.0421"><joint type="hinge" axis="0 1 0"/><geom type="capsule" fromto="0 0 0 -0.0210 0 -0.2208" size="0.012" rgba="0 1 1 1"/></body>
+
+            <body name="link_c" pos="-0.3063 0 0.1579"><joint type="hinge" axis="0 1 0"/><geom type="capsule" fromto="0 0 0 -0.1144 0 -0.1788" size="0.012" rgba="1 0.4 0.1 1"/></body>
+            <body name="link_h" pos="-0.4207 0 -0.0209"><joint type="hinge" axis="0 1 0"/><geom type="capsule" fromto="0 0 0 0.0187 0 -0.3672" size="0.012" rgba="0 1 1 1"/></body>
+            <body name="link_g" pos="-0.2262 0 -0.2629"><joint type="hinge" axis="0 1 0"/><geom type="capsule" fromto="0 0 0 -0.1758 0 -0.1252" size="0.012" rgba="1 1 0 1"/></body>
+            <body name="link_k" pos="-0.4020 0 -0.3881"><joint type="hinge" axis="0 1 0"/><geom type="capsule" fromto="0 0 0 0.3163 0 -0.1280" size="0.012" rgba="0.2 1 0.1 1"/></body>
+            
+            <body name="link_i" pos="-0.2262 0 -0.2629">
+                <joint type="hinge" axis="0 1 0"/>
+                <geom type="capsule" fromto="0 0 0 0.1405 0 -0.2532" size="0.012" rgba="1 0 1 1"/>
+                <geom name="foot_ball" type="sphere" size="0.02" pos="0.1405 0 -0.2532" rgba="1 0 0 1" contype="1" conaffinity="1"/>
+                <site name="foot_tip" pos="0.1405 0 -0.2532" size="0.01" rgba="1 1 1 1"/>
+            </body>
+        </body>
+    </worldbody>
+
+    <equality>
+        <connect body1="link_j" body2="link_b" anchor="-0.3063 0 0.9579"/>
+        <connect body1="link_c" body2="link_d" anchor="-0.4207 0 0.7791"/>
+        <connect body1="link_e" body2="link_f" anchor="-0.2262 0 0.5371"/>
+        <connect body1="link_h" body2="link_g" anchor="-0.4020 0 0.4119"/>
+        <connect body1="link_i" body2="link_k" anchor="-0.0857 0 0.2839"/>
+    </equality>
+
+    <actuator>
+        <velocity name="crank_velocity" joint="crank_joint" kv="200" gear="5" ctrlrange="-20 20"/>
+    </actuator>
+</mujoco>
